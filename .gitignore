@@ -1,0 +1,41 @@
+# Corpus is licensed for academic use only and must not be redistributed
+data/
+__pycache__/
+.DS_Store
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/build.log
+terminal.md
+
+# Audio, feature arrays and archives, wherever they end up
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.npy
+*.npz
+*.zip
+
+# Trained models
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python environments and notebooks
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Paper stays local, except its figures and figure scripts
+paper/*
+!paper/figures/
+!paper/make_fig_*.py
+
+# Slides and Office temp files
+*.pptx
+~$*

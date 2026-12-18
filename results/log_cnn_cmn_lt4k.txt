@@ -1,0 +1,54 @@
+device: mps | seeds: 5 | max epochs: 80 | patience: 15
+input: features=cmn max_hz=4000.0 frames=all -> 49 Mel bins
+
+=== SEED 0 ===
+fold 1: acc 0.913  bal 0.900  f1 0.929  auc 0.985  (n=23, best epoch 65, ran 80)
+fold 2: acc 0.870  bal 0.917  f1 0.909  auc 0.956  (n=23, best epoch 39, ran 55)
+fold 3: acc 0.818  bal 0.795  f1 0.750  auc 0.821  (n=22, best epoch 16, ran 32)
+fold 4: acc 0.818  bal 0.818  f1 0.833  auc 0.893  (n=22, best epoch 58, ran 74)
+fold 5: acc 0.818  bal 0.867  f1 0.778  auc 0.981  (n=22, best epoch 55, ran 71)
+seed 0 mean: acc 0.847 +/- 0.043  bal 0.859  f1 0.840  auc 0.927
+
+=== SEED 1 ===
+fold 1: acc 0.870  bal 0.862  f1 0.889  auc 0.938  (n=23, best epoch 31, ran 47)
+fold 2: acc 0.826  bal 0.889  f1 0.875  auc 0.956  (n=23, best epoch 53, ran 69)
+fold 3: acc 0.773  bal 0.791  f1 0.762  auc 0.838  (n=22, best epoch 19, ran 35)
+fold 4: acc 0.773  bal 0.773  f1 0.783  auc 0.876  (n=22, best epoch 78, ran 80)
+fold 5: acc 0.636  bal 0.657  f1 0.556  auc 0.810  (n=22, best epoch 12, ran 28)
+seed 1 mean: acc 0.775 +/- 0.088  bal 0.794  f1 0.773  auc 0.883
+
+=== SEED 2 ===
+fold 1: acc 0.957  bal 0.950  f1 0.963  auc 1.000  (n=23, best epoch 69, ran 80)
+fold 2: acc 0.913  bal 0.944  f1 0.941  auc 0.978  (n=23, best epoch 29, ran 45)
+fold 3: acc 0.864  bal 0.850  f1 0.824  auc 0.872  (n=22, best epoch 22, ran 38)
+fold 4: acc 0.864  bal 0.864  f1 0.870  auc 0.893  (n=22, best epoch 47, ran 63)
+fold 5: acc 0.818  bal 0.867  f1 0.778  auc 0.981  (n=22, best epoch 50, ran 66)
+seed 2 mean: acc 0.883 +/- 0.053  bal 0.895  f1 0.875  auc 0.945
+
+=== SEED 3 ===
+fold 1: acc 0.913  bal 0.912  f1 0.923  auc 0.977  (n=23, best epoch 31, ran 47)
+fold 2: acc 0.913  bal 0.944  f1 0.941  auc 0.956  (n=23, best epoch 53, ran 69)
+fold 3: acc 0.773  bal 0.756  f1 0.706  auc 0.803  (n=22, best epoch 14, ran 30)
+fold 4: acc 0.818  bal 0.818  f1 0.818  auc 0.868  (n=22, best epoch 71, ran 80)
+fold 5: acc 0.500  bal 0.595  f1 0.522  auc 0.867  (n=22, best epoch 11, ran 27)
+seed 3 mean: acc 0.783 +/- 0.170  bal 0.805  f1 0.782  auc 0.894
+
+=== SEED 4 ===
+fold 1: acc 0.913  bal 0.912  f1 0.923  auc 0.977  (n=23, best epoch 37, ran 53)
+fold 2: acc 0.826  bal 0.889  f1 0.875  auc 0.967  (n=23, best epoch 57, ran 73)
+fold 3: acc 0.818  bal 0.795  f1 0.750  auc 0.778  (n=22, best epoch 15, ran 31)
+fold 4: acc 0.818  bal 0.818  f1 0.833  auc 0.893  (n=22, best epoch 52, ran 68)
+fold 5: acc 0.682  bal 0.767  f1 0.667  auc 0.943  (n=22, best epoch 57, ran 73)
+seed 4 mean: acc 0.811 +/- 0.083  bal 0.836  f1 0.810  auc 0.911
+
+=== CNN, READING TASK_cmn_lt4k (5 seeds x 5 folds, 112 test recordings) ===
+acc     : 0.820  (sd across seeds 0.045, sd across folds 0.087)
+bal_acc : 0.838  (sd across seeds 0.041, sd across folds 0.078)
+f1      : 0.816  (sd across seeds 0.042, sd across folds 0.113)
+auc     : 0.912  (sd across seeds 0.025, sd across folds 0.069)
+pooled out-of-fold AUC: 0.895 (per seed: 0.914, 0.874, 0.935, 0.872, 0.882)
+
+baseline for reference: acc 0.848, f1 0.838, auc 0.921
+wrote /Users/ridasyeda/voice-project/results/cnn_reading_cmn_lt4k_summary.csv
+      /Users/ridasyeda/voice-project/results/cnn_reading_cmn_lt4k_preds.csv
+total time: 14.9 min

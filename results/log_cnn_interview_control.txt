@@ -1,0 +1,41 @@
+device: mps | seeds 5 | files 115 (HC 52 / PT 63) | dropped ['29_PF42_3']
+  participant          audio per file: mean  190.9 s, min  35.0 s
+  interviewer          audio per file: mean   39.6 s, min   4.3 s
+  participant_matched  audio per file: mean   39.3 s, min   4.3 s
+
+######## ARM: participant ########
+seed 0: acc 0.886  bal 0.896  auc 0.935   (2.7 min)
+seed 1: acc 0.836  bal 0.831  auc 0.893   (5.4 min)
+seed 2: acc 0.834  bal 0.848  auc 0.931   (259.0 min)
+seed 3: acc 0.818  bal 0.832  auc 0.931   (750.0 min)
+seed 4: acc 0.851  bal 0.856  auc 0.924   (1150.5 min)
+
+######## ARM: interviewer ########
+seed 0: acc 0.956  bal 0.958  auc 0.992   (1346.8 min)
+seed 1: acc 0.956  bal 0.958  auc 0.993   (1373.5 min)
+seed 2: acc 0.965  bal 0.966  auc 0.992   (1375.0 min)
+seed 3: acc 0.974  bal 0.975  auc 0.989   (1377.2 min)
+seed 4: acc 0.974  bal 0.974  auc 0.998   (1379.1 min)
+
+######## ARM: participant_matched ########
+seed 0: acc 0.793  bal 0.802  auc 0.916   (1381.0 min)
+seed 1: acc 0.827  bal 0.836  auc 0.916   (1382.7 min)
+seed 2: acc 0.739  bal 0.761  auc 0.904   (1384.3 min)
+seed 3: acc 0.693  bal 0.702  auc 0.876   (1385.8 min)
+seed 4: acc 0.826  bal 0.831  auc 0.915   (1387.4 min)
+
+=== INTERVIEW, CMN <4 kHz, 5 seeds x 5 folds, 115 files ===
+arm                       acc    bal     f1    auc  pooled  sd(acc, seeds)
+participant             0.845  0.853  0.842  0.923   0.900  0.026
+interviewer             0.965  0.966  0.964  0.993   0.991  0.009
+participant_matched     0.776  0.786  0.766  0.905   0.867  0.058
+majority baseline: 0.548
+
+correlation of per-file predictions between arms:
+arm                  interviewer  participant  participant_matched
+arm                                                               
+interviewer                 1.00         0.74                 0.70
+participant                 0.74         1.00                 0.92
+participant_matched         0.70         0.92                 1.00
+
+total time: 1387.4 min

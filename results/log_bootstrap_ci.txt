@@ -1,0 +1,47 @@
+=== pooled AUC, 95% bootstrap CI (2000 resamples, stratified) ===
+                                              n    AUC           95% CI  p(AUC<=0.5)
+Exp1 baseline, raw                          112  0.914  [0.862, 0.962]  0.0000
+Exp1b baseline, corrected (CMN-eq <4k)      112  0.883  [0.820, 0.938]  0.0000
+Noise-floor probe (raw)                     112  0.836  [0.755, 0.902]  0.0000
+CNN reading, raw                            112  0.956  [0.921, 0.981]  0.0000
+CNN reading, CMN <4k                        112  0.895  [0.836, 0.948]  0.0000
+CNN reading, silence only                    63  0.778  [0.666, 0.880]  0.0000
+CNN reading, speech matched to silence length   63  0.725  [0.601, 0.839]  0.0005
+Interview: participant                      115  0.900  [0.839, 0.950]  0.0000
+Interview: interviewer-side                 115  0.991  [0.979, 1.000]  0.0000
+Interview: participant, matched length      115  0.867  [0.799, 0.922]  0.0000
+Cross-task R->R                             112  0.900  [0.842, 0.950]  0.0000
+Cross-task R->I                             115  0.877  [0.814, 0.933]  0.0000
+Cross-task R->X                             115  0.703  [0.617, 0.785]  0.0000
+Cross-task I->R                             112  0.820  [0.745, 0.885]  0.0000
+Cross-task I->I                             115  0.859  [0.787, 0.924]  0.0000
+Cross-task I->X                             115  0.789  [0.708, 0.865]  0.0000
+Cross-task X->R                             112  0.713  [0.627, 0.795]  0.0000
+Cross-task X->I                             115  0.737  [0.652, 0.816]  0.0000
+Cross-task X->X                             115  0.989  [0.975, 0.998]  0.0000
+XLS-R reading_raw                           112  0.916  [0.862, 0.961]  0.0000
+XLS-R reading_corrected                     112  0.886  [0.820, 0.942]  0.0000
+XLS-R reading_silence                        63  0.573  [0.432, 0.715]  0.1565
+XLS-R reading_speech_matched                 63  0.727  [0.597, 0.843]  0.0005
+XLS-R interview_participant                 115  0.937  [0.889, 0.971]  0.0000
+XLS-R interview_interviewer                 115  0.992  [0.973, 1.000]  0.0000
+XLS-R interview_participant_matched         115  0.973  [0.945, 0.993]  0.0000
+
+=== paired differences, A - B (same recordings) ===
+A  vs  B                                                                              n    diff             95% CI  p(diff<=0)
+CNN reading, CMN <4k  vs  CNN reading, silence only                                  63  +0.120  [+0.037, +0.218]  0.0010
+CNN reading, speech matched to silence length  vs  CNN reading, silence only         63  -0.054  [-0.160, +0.058]  0.8210
+CNN reading, raw  vs  CNN reading, CMN <4k                                          112  +0.060  [+0.027, +0.098]  0.0000
+CNN reading, CMN <4k  vs  Exp1b baseline, corrected (CMN-eq <4k)                    112  +0.013  [-0.060, +0.082]  0.3680
+CNN reading, raw  vs  Exp1 baseline, raw                                            112  +0.041  [-0.000, +0.086]  0.0255
+Interview: interviewer-side  vs  Interview: participant                             115  +0.091  [+0.041, +0.152]  0.0000
+Interview: interviewer-side  vs  Interview: participant, matched length             115  +0.124  [+0.068, +0.194]  0.0000
+Cross-task R->I  vs  Cross-task R->X                                                115  +0.174  [+0.116, +0.237]  0.0000
+Cross-task R->R  vs  Cross-task R->I                                                109  +0.026  [-0.016, +0.073]  0.1140
+XLS-R reading_raw  vs  XLS-R reading_corrected                                      112  +0.030  [+0.011, +0.052]  0.0005
+XLS-R reading_corrected  vs  CNN reading, CMN <4k                                   112  -0.009  [-0.082, +0.068]  0.5950
+XLS-R reading_speech_matched  vs  XLS-R reading_silence                              63  +0.155  [+0.009, +0.297]  0.0170
+XLS-R interview_interviewer  vs  XLS-R interview_participant                        115  +0.055  [+0.020, +0.101]  0.0000
+XLS-R interview_interviewer  vs  XLS-R interview_participant_matched                115  +0.018  [-0.007, +0.048]  0.0825
+
+wrote /Users/ridasyeda/voice-project/results/bootstrap_ci.csv

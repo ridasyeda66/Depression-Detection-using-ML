@@ -1,0 +1,16 @@
+device mps | files with >= 1 s silence: 63 | frames per file (both arms): median 4.5 s
+silence         seed 0: acc 0.692 auc 0.757 (0.3 min)
+silence         seed 1: acc 0.659 auc 0.817 (0.4 min)
+silence         seed 2: acc 0.733 auc 0.807 (0.7 min)
+silence         seed 3: acc 0.765 auc 0.858 (0.9 min)
+silence         seed 4: acc 0.669 auc 0.838 (1.1 min)
+speech_matched  seed 0: acc 0.711 auc 0.835 (1.3 min)
+speech_matched  seed 1: acc 0.679 auc 0.792 (1.5 min)
+speech_matched  seed 2: acc 0.675 auc 0.812 (1.7 min)
+speech_matched  seed 3: acc 0.574 auc 0.826 (1.8 min)
+speech_matched  seed 4: acc 0.664 auc 0.798 (2.0 min)
+
+=== READING, speech vs silence, equal frames per file, 5 seeds ===
+silence         n=63 acc 0.704 bal 0.743 f1 0.730 auc 0.815 pooled 0.778 sd(acc) 0.044
+speech_matched  n=63 acc 0.661 bal 0.706 f1 0.679 auc 0.812 pooled 0.725 sd(acc) 0.052
+correlation of per-file predictions: 0.64

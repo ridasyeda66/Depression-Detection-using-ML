@@ -1,0 +1,52 @@
+device: mps | seeds 5 | speaker folds (spk_fold)
+  R reading                  112 files (HC 54 / PT 58)
+  I interview (participant)  115 files (HC 52 / PT 63)
+  X interviewer-side         115 files (HC 52 / PT 63)
+
+######## TRAIN ON R (reading) ########
+seed 0: ->R auc 0.873  ->I auc 0.856  ->X auc 0.731   (2.0 min)
+seed 1: ->R auc 0.899  ->I auc 0.882  ->X auc 0.696   (4.2 min)
+seed 2: ->R auc 0.905  ->I auc 0.901  ->X auc 0.713   (6.3 min)
+seed 3: ->R auc 0.907  ->I auc 0.881  ->X auc 0.731   (8.8 min)
+seed 4: ->R auc 0.878  ->I auc 0.834  ->X auc 0.677   (11.1 min)
+
+######## TRAIN ON I (interview (participant)) ########
+seed 0: ->R auc 0.825  ->I auc 0.892  ->X auc 0.806   (13.6 min)
+seed 1: ->R auc 0.807  ->I auc 0.882  ->X auc 0.832   (16.8 min)
+seed 2: ->R auc 0.822  ->I auc 0.884  ->X auc 0.837   (19.9 min)
+seed 3: ->R auc 0.836  ->I auc 0.881  ->X auc 0.812   (23.1 min)
+seed 4: ->R auc 0.825  ->I auc 0.885  ->X auc 0.807   (26.4 min)
+
+######## TRAIN ON X (interviewer-side) ########
+seed 0: ->R auc 0.737  ->I auc 0.763  ->X auc 0.991   (28.0 min)
+seed 1: ->R auc 0.743  ->I auc 0.803  ->X auc 0.984   (30.2 min)
+seed 2: ->R auc 0.741  ->I auc 0.764  ->X auc 0.995   (32.1 min)
+seed 3: ->R auc 0.750  ->I auc 0.756  ->X auc 0.995   (34.2 min)
+seed 4: ->R auc 0.725  ->I auc 0.771  ->X auc 0.996   (36.1 min)
+
+=== CROSS-TASK, CMN <4 kHz, 5 seeds x 5 speaker folds ===
+rows = trained on, columns = tested on. Mean per-fold metric, then pooled AUC.
+train -> test       acc    bal     f1    auc  pooled  sd(acc, seeds)
+R -> R (within)    0.815  0.818  0.798  0.893   0.900  0.016
+R -> I             0.777  0.761  0.818  0.871   0.877  0.014
+R -> X             0.610  0.577  0.720  0.710   0.703  0.037
+I -> R             0.725  0.730  0.683  0.823   0.820  0.012
+I -> I (within)    0.806  0.799  0.832  0.885   0.859  0.031
+I -> X             0.652  0.617  0.757  0.819   0.789  0.015
+X -> R             0.483  0.500  0.000  0.739   0.713  0.000
+X -> I             0.483  0.528  0.091  0.771   0.737  0.013
+X -> X (within)    0.942  0.940  0.948  0.992   0.989  0.020
+
+correlation of per-speaker predictions (averaged over seeds):
+      I->I  I->R  I->X  R->I  R->R  R->X  X->I  X->R  X->X
+I->I  1.00  0.82  0.73  0.79  0.77  0.56  0.48  0.42  0.71
+I->R  0.82  1.00  0.62  0.63  0.81  0.44  0.51  0.53  0.59
+I->X  0.73  0.62  1.00  0.74  0.65  0.68  0.33  0.28  0.64
+R->I  0.79  0.63  0.74  1.00  0.86  0.78  0.32  0.31  0.74
+R->R  0.77  0.81  0.65  0.86  1.00  0.61  0.36  0.39  0.75
+R->X  0.56  0.44  0.68  0.78  0.61  1.00  0.16  0.19  0.47
+X->I  0.48  0.51  0.33  0.32  0.36  0.16  1.00  0.74  0.40
+X->R  0.42  0.53  0.28  0.31  0.39  0.19  0.74  1.00  0.34
+X->X  0.71  0.59  0.64  0.74  0.75  0.47  0.40  0.34  1.00
+
+total time: 36.1 min
